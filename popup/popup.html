@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Checker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header: Extension title -->
+    <header>
+      <h1>Bookmark Checker</h1>
+    </header>
+
+    <!-- Action button: Triggers bookmark scanning -->
+    <div class="action-section">
+      <button id="checkButton" class="btn-primary">Check Bookmarks</button>
+    </div>
+
+    <!-- Progress indicator: Shows current check progress (hidden by default) -->
+    <div id="progressSection" class="progress-section" style="display: none;">
+      <p id="progressText">Checked 0 of 0 bookmarks</p>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Results summary: Displays counts by status (hidden until scan completes) -->
+    <div id="summarySection" class="summary-section" style="display: none;">
+      <h2>Results Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="summary-label">Total:</span>
+          <span id="totalCount" class="summary-value">0</span>
+        </div>
+        <div class="summary-item status-working">
+          <span class="summary-label">Working:</span>
+          <span id="workingCount" class="summary-value">0</span>
+        </div>
+        <div class="summary-item status-dead">
+          <span class="summary-label">Dead:</span>
+          <span id="deadCount" class="summary-value">0</span>
+        </div>
+        <div class="summary-item status-redirected">
+          <span class="summary-label">Redirected:</span>
+          <span id="redirectedCount" class="summary-value">0</span>
+        </div>
+        <div class="summary-item status-paywalled">
+          <span class="summary-label">Paywalled:</span>
+          <span id="paywalledCount" class="summary-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter section: Toggle button and collapsible filter buttons -->
+    <div id="filterSection" class="filter-section-wrapper" style="display: none;">
+      <!-- Filter toggle button -->
+      <button id="filterToggle" class="filter-toggle" title="Toggle filters">
+        <svg class="filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        <span class="filter-label">Filters</span>
+        
+        <!-- Active filter badge: Shows when filter is applied and panel is collapsed -->
+        <span id="filterBadge" class="filter-badge" style="display: none;">
+          <span id="filterBadgeText" class="filter-badge-text"></span>
+          <button id="filterBadgeClear" class="filter-badge-clear" title="Clear filter">×</button>
+        </span>
+      </button>
+      
+      <!-- Collapsible filter buttons container -->
+      <div id="filterButtons" class="filter-buttons-container collapsed">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="working">Working</button>
+        <button class="filter-btn" data-filter="dead">Dead</button>
+        <button class="filter-btn" data-filter="redirected">Redirected</button>
+        <button class="filter-btn" data-filter="paywalled">Paywalled</button>
+      </div>
+    </div>
+
+    <!-- Results list: Scrollable list of all checked bookmarks -->
+    <div id="resultsSection" class="results-section" style="display: none;">
+      <h2>Bookmark Details</h2>
+      
+      <!-- Empty state message: Shown when no bookmarks match the filter -->
+      <div id="noResultsMessage" class="no-results-message" style="display: none;">
+        <p>No bookmarks match this filter.</p>
+      </div>
+      
+      <div id="resultsList" class="results-list">
+        <!-- Bookmark items will be dynamically inserted here by popup.js
+             Example structure:
+             <div class="result-item status-working">
+               <div class="result-header">
+                 <span class="result-title">Bookmark Title</span>
+                 <span class="result-status">working</span>
+               </div>
+               <div class="result-url">https://example.com</div>
+             </div>
+        -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript: Handles button clicks, progress updates, and result rendering -->
+  <script src="popup.js"></script>
+</body>
+</html>

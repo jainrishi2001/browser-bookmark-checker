@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Health Checker",
+  "version": "1.0.0",
+  "description": "Check if your bookmarks are working, dead, redirected, or paywalled",
+  
+  "permissions": [
+    "bookmarks",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  }
+}

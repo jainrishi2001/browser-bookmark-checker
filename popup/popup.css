@@ -1,0 +1,488 @@
+/**
+ * Popup Styles - Minimal MVP Design
+ */
+
+/* Base styles: Reset and container setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #f9f9f9;
+}
+
+.container {
+  width: 400px;
+  max-height: 600px;
+  background: white;
+}
+
+/* Header styles */
+header {
+  padding: 16px;
+  background: #4285f4;
+  color: white;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Action section: Button container */
+.action-section {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Button styles */
+.btn-primary {
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: #4285f4;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #357ae8;
+}
+
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Progress section: Shows scan progress */
+.progress-section {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+#progressText {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Progress bar */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4285f4;
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* Summary section: Results overview */
+.summary-section {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-section h2 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.summary-item {
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: #666;
+}
+
+.summary-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Status color indicators */
+.status-working .summary-value {
+  color: #0f9d58;
+}
+
+.status-dead .summary-value {
+  color: #db4437;
+}
+
+.status-redirected .summary-value {
+  color: #f4b400;
+}
+
+.status-paywalled .summary-value {
+  color: #673ab7;
+}
+
+/* Filter section wrapper: Contains toggle and collapsible filters */
+.filter-section-wrapper {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Filter toggle button: Expands/collapses filter options */
+.filter-toggle {
+  width: 100%;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  background: #f9f9f9;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.filter-toggle:hover {
+  background: #f0f0f0;
+}
+
+.filter-toggle .filter-icon {
+  color: #4285f4;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.filter-label {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Filter badge: Shows active filter when panel is collapsed */
+.filter-badge {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 10px;
+  background: #4285f4;
+  color: white;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.filter-badge-text {
+  white-space: nowrap;
+}
+
+/* Status-specific badge colors */
+.filter-badge.badge-working {
+  background: #0f9d58;
+}
+
+.filter-badge.badge-dead {
+  background: #db4437;
+}
+
+.filter-badge.badge-redirected {
+  background: #f4b400;
+}
+
+.filter-badge.badge-paywalled {
+  background: #673ab7;
+}
+
+/* Clear button inside badge */
+.filter-badge-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.filter-badge-clear:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Collapsible filter buttons container */
+.filter-buttons-container {
+  max-height: 200px;
+  overflow: hidden;
+  padding: 12px 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+}
+
+/* Collapsed state: Hide filter buttons */
+.filter-buttons-container.collapsed {
+  max-height: 0;
+  padding: 0 16px;
+  opacity: 0;
+}
+
+/* Filter button styles */
+.filter-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: #e8e8e8;
+  border-color: #ccc;
+}
+
+/* Active filter button */
+.filter-btn.active {
+  color: white;
+  background: #4285f4;
+  border-color: #4285f4;
+}
+
+.filter-btn.active:hover {
+  background: #357ae8;
+  border-color: #357ae8;
+}
+
+/* Results section: Scrollable list */
+.results-section {
+  padding: 16px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.results-section h2 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+/* No results message: Shown when filter has no matches */
+.no-results-message {
+  padding: 24px;
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.no-results-message p {
+  margin: 0;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Individual result item */
+.result-item {
+  padding: 10px;
+  background: #f9f9f9;
+  border-left: 4px solid #ccc;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.result-title {
+  font-weight: 500;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 250px;
+}
+
+.result-status {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+/* URL container: Holds URL text and copy button */
+.result-url-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.result-url {
+  color: #666;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* Copy icon: Clickable clipboard icon to copy URL to clipboard */
+.copy-icon {
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+.copy-icon:hover {
+  background: #f0f0f0;
+  color: #4285f4;
+}
+
+.copy-icon:active {
+  transform: scale(0.9);
+}
+
+/* Copied state: Show checkmark icon and green color */
+.copy-icon.copied {
+  color: #0f9d58;
+}
+
+.copy-icon.copied:hover {
+  background: #e8f5e9;
+}
+
+/* Error state: Shake animation for copy failures */
+.copy-icon.copy-error {
+  color: #db4437;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* SVG icon styling */
+.copy-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* Status-specific styling for result items */
+.result-item.status-working {
+  border-left-color: #0f9d58;
+}
+
+.result-item.status-working .result-status {
+  background: #e8f5e9;
+  color: #0f9d58;
+}
+
+.result-item.status-dead {
+  border-left-color: #db4437;
+}
+
+.result-item.status-dead .result-status {
+  background: #ffebee;
+  color: #db4437;
+}
+
+.result-item.status-redirected {
+  border-left-color: #f4b400;
+}
+
+.result-item.status-redirected .result-status {
+  background: #fffde7;
+  color: #f4b400;
+}
+
+.result-item.status-paywalled {
+  border-left-color: #673ab7;
+}
+
+.result-item.status-paywalled .result-status {
+  background: #f3e5f5;
+  color: #673ab7;
+}
+
+/* Scrollbar styling (webkit browsers) */
+.results-section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.results-section::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.results-section::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.results-section::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
